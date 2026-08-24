@@ -1,0 +1,464 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "LEGACY_ENTERPRISE_APPLICATION",
+    "frameworkSignals": {
+      "springBoot": false,
+      "restController": false,
+      "mvcController": false,
+      "uiFramework": "JSF",
+      "hasUi": true,
+      "legacyEnterprise": true,
+      "jakartaEE": true,
+      "openApiSpec": null,
+      "springBootPackage": ""
+    },
+    "recommendedFunctionalTools": [
+      "PLAYWRIGHT",
+      "SELENIUM"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet"
+      },
+      {
+        "method": "POST",
+        "path": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/welcome.xhtml",
+        "source_file": "welcome.xhtml",
+        "page_type": "html"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 54170,
+      "baseUrl": "http://127.0.0.1:54170"
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 2,
+      "uiRoutesDetected": 1,
+      "pagesAnalyzed": 1,
+      "message": "Generated from deep source analysis: 2 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "llmProvider": "groq",
+      "llmAddedTests": 28,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "Verify /welcome.xhtml renders with title JSF 2.2 Compatibility Test and expected content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/welcome.xhtml",
+        "source_file": "welcome.xhtml",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/welcome.xhtml"
+          },
+          {
+            "type": "assert_attached",
+            "locator": "input[name$='jakarta.faces.ViewState'], input[name$='javax.faces.ViewState']",
+            "reason": "Faces writes a ViewState field into every rendered form; its absence means the page was served without a servlet container"
+          },
+          {
+            "type": "assert_title",
+            "title": "JSF 2.2 Compatibility Test"
+          },
+          {
+            "type": "assert_visible",
+            "text": "JSF 2.2 Compatibility Test"
+          }
+        ]
+      },
+      {
+        "name": "Page /welcome.xhtml renders without errors",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/welcome.xhtml",
+        "source_file": "welcome.xhtml",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/welcome.xhtml"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_title",
+            "title": "JSF 2.2 Compatibility Test"
+          },
+          {
+            "type": "assert_visible",
+            "text": "JSF 2.2 Compatibility Test"
+          }
+        ]
+      },
+      {
+        "name": "Verify /welcome.xhtml renders with title JSF 2.2 Compatibility Test and expected content",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/welcome.xhtml",
+        "source_file": "welcome.xhtml",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/welcome.xhtml"
+          },
+          {
+            "type": "assert_attached",
+            "locator": "input[name$='jakarta.faces.ViewState'], input[name$='javax.faces.ViewState']",
+            "reason": "Faces writes a ViewState field into every rendered form; its absence means the page was served without a servlet container"
+          },
+          {
+            "type": "assert_title",
+            "title": "JSF 2.2 Compatibility Test"
+          },
+          {
+            "type": "assert_visible",
+            "text": "JSF 2.2 Compatibility Test"
+          }
+        ]
+      },
+      {
+        "name": "Page /welcome.xhtml renders without errors",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/welcome.xhtml",
+        "source_file": "welcome.xhtml",
+        "page_type": "html",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/welcome.xhtml"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "Internal Server Error"
+          },
+          {
+            "type": "assert_not_visible",
+            "text": "NullPointerException"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          },
+          {
+            "type": "assert_title",
+            "title": "JSF 2.2 Compatibility Test"
+          },
+          {
+            "type": "assert_visible",
+            "text": "JSF 2.2 Compatibility Test"
+          }
+        ]
+      },
+      {
+        "name": "Verify FacesServlet at /*.xhtml responds with content",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "GET",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/*.xhtml"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /*.xhtml \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "GET"
+      },
+      {
+        "name": "Verify servlet /*.xhtml (FacesServlet) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "GET",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/*.xhtml"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "Verify FacesServlet at /*.xhtml handles POST submission",
+        "tool": "PLAYWRIGHT",
+        "type": "ui",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/*.xhtml"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      },
+      {
+        "name": "GET /*.xhtml \u2014 endpoint responds without server error",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "GET"
+      },
+      {
+        "name": "POST /*.xhtml \u2014 handles empty body gracefully",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "POST"
+      },
+      {
+        "name": "POST /*.xhtml \u2014 edge case with invalid content type",
+        "tool": "PLAYWRIGHT",
+        "type": "api",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "POST_BAD_CONTENT_TYPE"
+      },
+      {
+        "name": "Verify servlet /*.xhtml (FacesServlet) business logic",
+        "tool": "SELENIUM",
+        "type": "legacy-ui",
+        "route": "/*.xhtml",
+        "source_file": "web.xml",
+        "controller": "FacesServlet",
+        "route_type": "servlet",
+        "method": "POST",
+        "actions": [
+          {
+            "type": "navigate",
+            "url": "/*.xhtml"
+          },
+          {
+            "type": "assert_visible",
+            "locator": "body"
+          }
+        ]
+      }
+    ]
+  },
+  "generatedFiles": [
+    "playwright/functional.spec.ts",
+    "playwright/package.json",
+    "playwright/playwright.config.ts",
+    "selenium/src/test/java/GeneratedSeleniumFunctionalTest.java",
+    "selenium/pom.xml"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "mvn org.eclipse.jetty:jetty-maven-plugin:9.4.44.v20210922:run -Djetty.http.port=54156 -Djetty.host=0.0.0.0",
+    "runnerCommands": [
+      {
+        "tool": "PLAYWRIGHT",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -v C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\.functional_tests:/work -w /work/playwright mcr.microsoft.com/playwright npx playwright test --reporter=html,junit"
+      },
+      {
+        "tool": "SELENIUM",
+        "command": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE run --rm -p 4444:4444 selenium/standalone-chrome"
+      }
+    ],
+    "baseUrl": "http://localhost:54156",
+    "containerBaseUrl": "http://host.docker.internal:54156",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "The application could not be started, so its pages were served as raw static files with no servlet container. Framework markup was never rendered and these results do not validate the application. External validation (static_file_server server on http://127.0.0.1:54170): 15 tests run, 0 passed, 15 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "port": 54170,
+      "baseUrl": "http://127.0.0.1:54170",
+      "server_type": "static_file_server",
+      "serving_dir": "C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\src\\main\\webapp",
+      "proxied_api_prefixes": [],
+      "backend_proxy_target": null,
+      "message": "Static file server started on port 54170 serving src\\main\\webapp"
+    },
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 7.633,
+        "output": "=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:6:7 \u203a JSF 2.2 Compatibility UI Tests \u203a welcome page loads with correct title and heading \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a form elements are visible and correctly labeled\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:13:7 \u203a JSF 2.2 Compatibility UI Tests \u203a form elements are visible and correctly labeled \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a submitting a name displays greeting message containing the name\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:21:7 \u203a JSF 2.2 Compatibility UI Tests \u203a submitting a name displays greeting message containing the name \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a submitting an empty name results in an empty message\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:32:7 \u203a JSF 2.2 Compatibility UI Tests \u203a submitting an empty name results in an empty message \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a FacesServlet handles POST submission without server error\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:43:7 \u203a JSF 2.2 Compatibility UI Tests \u203a FacesServlet handles POST submission without server error \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:55:7 \u203a JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "adless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:55:7 \u203a JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 6,
+        "tests_passed": 0,
+        "tests_failed": 6,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 69.698,
+        "output": ", revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [ee92ef0632470e23886b2f919c8c044e, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54009}, goog:processID: 21760, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54009/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: ee92ef0632470e23886b2f919c8c044e\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testSayHelloPositive:108 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [431cfab0d2e1dd1f8ad36729a9189016, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52902}, goog:processID: 4664, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52902/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 431cfab0d2e1dd1f8ad36729a9189016\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testUrlRemainsSameAfterSubmission:168 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [d16f31cc707aa5413e6dddb460e56813, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52046}, goog:processID: 43292, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52046/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: d16f31cc707aa5413e6dddb460e56813\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testWelcomePageTitleAndHeading:53 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [e998f2e43aee7a88a8c5179c9caf85f0, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62237}, goog:processID: 45848, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62237/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e998f2e43aee7a88a8c5179c9caf85f0\r\n[INFO] \r\n[ERROR] Tests run: 9, Failures: 0, Errors: 9, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  01:07 min\r\n[INFO] Finished at: 2026-08-24T18:39:25+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nAug 24, 2026 6:38:26 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:26 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:32 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:32 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:39 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:39 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:44 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:44 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:52 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:52 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:59 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:59 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:07 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:07 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 9,
+        "tests_passed": 0,
+        "tests_failed": 9,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      }
+    ],
+    "tests_run": 15,
+    "tests_passed": 0,
+    "tests_failed": 15,
+    "execution_mode": "external_validation",
+    "base_url": "http://127.0.0.1:54170",
+    "server_type": "static_file_server"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 15,
+    "tests_passed": 0,
+    "tests_failed": 15,
+    "message": "The application could not be started, so its pages were served as raw static files with no servlet container. Framework markup was never rendered and these results do not validate the application. External validation (static_file_server server on http://127.0.0.1:54170): 15 tests run, 0 passed, 15 failed.",
+    "runners": [
+      {
+        "tool": "PLAYWRIGHT",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Program Files\\nodejs\\npx.CMD",
+          "playwright",
+          "test",
+          "--reporter=html,junit",
+          "--browser=chromium"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 7.633,
+        "output": "=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:6:7 \u203a JSF 2.2 Compatibility UI Tests \u203a welcome page loads with correct title and heading \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-de7e9-h-correct-title-and-heading-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a form elements are visible and correctly labeled\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:13:7 \u203a JSF 2.2 Compatibility UI Tests \u203a form elements are visible and correctly labeled \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-7a39e-sible-and-correctly-labeled-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a submitting a name displays greeting message containing the name\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:21:7 \u203a JSF 2.2 Compatibility UI Tests \u203a submitting a name displays greeting message containing the name \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-3cbe8-message-containing-the-name-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a submitting an empty name results in an empty message\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:32:7 \u203a JSF 2.2 Compatibility UI Tests \u203a submitting an empty name results in an empty message \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-16b7f-results-in-an-empty-message-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a FacesServlet handles POST submission without server error\" classname=\"functional.spec.ts\" time=\"0.002\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:43:7 \u203a JSF 2.2 Compatibility UI Tests \u203a FacesServlet handles POST submission without server error \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-f19f1-ission-without-server-error-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n<testcase name=\"JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response\" classname=\"functional.spec.ts\" time=\"0.003\">\n<system-out>\n<![CDATA[\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md]]\n\n[[ATTACHMENT|test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip]]\n]]>\n</system-out>\n<error message=\"browserType.launch: Executable doesn&apos;t exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:55:7 \u203a JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "output_tail": "adless-shell.exe\" type=\"Error\">\n<![CDATA[  [chromium] \u203a functional.spec.ts:55:7 \u203a JSF 2.2 Compatibility UI Tests \u203a direct .xhtml request returns a successful response \n\n    Error: browserType.launch: Executable doesn't exist at C:\\Users\\ST-Srikkanth\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1234\\chrome-headless-shell-win64\\chrome-headless-shell.exe\n    \u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n    \u2551 Looks like Playwright was just installed or updated.       \u2551\n    \u2551 Please run the following command to download new browsers: \u2551\n    \u2551                                                            \u2551\n    \u2551     npx playwright install                                 \u2551\n    \u2551                                                            \u2551\n    \u2551 <3 Playwright Team                                         \u2551\n    \u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d\n\n    Error Context: test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\error-context.md\n\n    attachment #2: trace (application/zip) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\functional-JSF-2-2-Compati-80393-turns-a-successful-response-chromium\\trace.zip\n\n    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n]]>\n</error>\n</testcase>\n</testsuite>\n</testsuites>\n\nTo open last HTML report run:\n\u001b[36m\u001b[39m\n\u001b[36m  npx playwright show-report\u001b[39m\n\u001b[36m\u001b[39m",
+        "tests_run": 6,
+        "tests_passed": 0,
+        "tests_failed": 6,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "playwright",
+        "report_index_path": "C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\.functional_tests\\playwright\\playwright-report\\index.html"
+      },
+      {
+        "tool": "SELENIUM",
+        "cmd": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/c",
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 69.698,
+        "output": ", revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [ee92ef0632470e23886b2f919c8c044e, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54009}, goog:processID: 21760, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:54009/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: ee92ef0632470e23886b2f919c8c044e\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testSayHelloPositive:108 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [431cfab0d2e1dd1f8ad36729a9189016, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52902}, goog:processID: 4664, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52902/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: 431cfab0d2e1dd1f8ad36729a9189016\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testUrlRemainsSameAfterSubmission:168 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [d16f31cc707aa5413e6dddb460e56813, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:52046}, goog:processID: 43292, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:52046/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: d16f31cc707aa5413e6dddb460e56813\r\n[ERROR]   GeneratedSeleniumFunctionalTest.testWelcomePageTitleAndHeading:53 \ufffd WebDriver unknown error: net::ERR_CONNECTION_REFUSED\n  (Session info: chrome=151.0.7922.172)\nBuild info: version: '4.25.0', revision: '8a8aea2337'\nSystem info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.10'\nDriver info: org.openqa.selenium.chrome.ChromeDriver\nCommand: [e998f2e43aee7a88a8c5179c9caf85f0, get {url=http://localhost:54156/welcome.xhtml}]\nCapabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 151.0.7922.172, chrome: {chromedriverVersion: 151.0.7922.138 (41fa8244239..., userDataDir: C:\\Users\\ST-SRI~1\\AppData\\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:62237}, goog:processID: 45848, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:62237/devtoo..., se:cdpVersion: 151.0.7922.172, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}\nSession ID: e998f2e43aee7a88a8c5179c9caf85f0\r\n[INFO] \r\n[ERROR] Tests run: 9, Failures: 0, Errors: 9, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  01:07 min\r\n[INFO] Finished at: 2026-08-24T18:39:25+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-selenium-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\b7dc7c4b-4068-446a-b78c-92224e55f7e4\\tests-20260824-130613-6ba759b3\\.functional_tests\\selenium\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\r\nSLF4J: Defaulting to no-operation (NOP) logger implementation\r\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\r\nAug 24, 2026 6:38:26 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:26 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:32 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:32 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:39 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:39 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:44 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:44 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:52 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:52 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:38:59 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:38:59 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:07 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:07 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "output_tail": "omiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:14 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch\r\nWARNING: Unable to find CDP implementation matching 151\r\nAug 24, 2026 6:39:20 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5\r\nWARNING: Unable to find version of CDP to use for 151.0.7922.172. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.25.0` where the version (\"v86\") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.",
+        "tests_run": 9,
+        "tests_passed": 0,
+        "tests_failed": 9,
+        "executed": true,
+        "status": "failed",
+        "report_available": true,
+        "report_tool": "allure",
+        "report_url": "/allure-report"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+allprojects {
+    buildscript {
+        repositories {
+            mavenCentral()
+            gradlePluginPortal()
+        }
+    }
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+// Gretty plugin for embedded server (injected by JavaAPEX)
+allprojects {
+    buildscript {
+        repositories {
+            mavenCentral()
+            gradlePluginPortal()
+        }
+        dependencies {
+            classpath "org.gretty:gretty:3.0.9"
+        }
+    }
+}

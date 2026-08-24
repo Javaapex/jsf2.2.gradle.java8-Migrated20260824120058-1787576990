@@ -1,0 +1,47 @@
+{
+  "applicationType": "LEGACY_ENTERPRISE_APPLICATION",
+  "frameworkSignals": {
+    "springBoot": false,
+    "restController": false,
+    "mvcController": false,
+    "uiFramework": "JSF",
+    "hasUi": true,
+    "legacyEnterprise": true,
+    "jakartaEE": true,
+    "openApiSpec": null,
+    "springBootPackage": ""
+  },
+  "recommendedFunctionalTools": [
+    "PLAYWRIGHT",
+    "SELENIUM"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet"
+    },
+    {
+      "method": "POST",
+      "path": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet"
+    }
+  ],
+  "uiRoutes": [
+    {
+      "route": "/welcome.xhtml",
+      "source_file": "welcome.xhtml",
+      "page_type": "html"
+    }
+  ],
+  "runtime": {
+    "requiresServerStartup": true,
+    "defaultPort": 8080,
+    "allocatedPort": 54170,
+    "baseUrl": "http://127.0.0.1:54170"
+  }
+}

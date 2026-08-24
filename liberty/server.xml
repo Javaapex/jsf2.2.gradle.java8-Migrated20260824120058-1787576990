@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<server description="jsf22-gradle-liberty test server">
+
+    <!--
+      Jakarta Faces 4.0 (javax.faces.*, Mojarra 2.2.x) + CDI 4.0 - the Jakarta EE 10 generation.
+      Do NOT use faces-4.0 / faces-3.x / jsf-2.3 here: those are jakarta.* (or Jakarta Faces 4.0)
+      and will not match this application.
+      servlet-3.1 and jsp-2.3 are pulled in automatically by jsf-2.2.
+    -->
+    <featureManager>
+        <feature>faces-4.0</feature>
+        <feature>cdi-4.0</feature>
+    </featureManager>
+
+    <httpEndpoint id="defaultHttpEndpoint"
+                  host="*"
+                  httpPort="9080"
+                  httpsPort="9443" />
+
+    <!-- Quicker startup for a throwaway test server -->
+    <applicationMonitor updateTrigger="mbean" />
+
+    <!--
+      location: adjust to the absolute path of the WAR produced by Gradle, e.g.
+        C:/JAVA-APEX-FNTEST/jsf-gradle-sample/build/libs/jsf22-gradle-liberty.war
+      Or drop the WAR into ${server.config.dir}/apps/ and keep the relative name below.
+    -->
+    <application id="jsf22-gradle-liberty"
+                 name="jsf22-gradle-liberty"
+                 type="war"
+                 context-root="/jsf22"
+                 location="${server.config.dir}/apps/jsf22-gradle-liberty.war" />
+
+</server>

@@ -1,0 +1,259 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_profile_plus_llm",
+    "llmEnhanced": true,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 2,
+    "uiRoutesDetected": 1,
+    "pagesAnalyzed": 1,
+    "message": "Generated from deep source analysis: 2 API endpoint(s), 1 UI route(s), 1 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmAddedTests": 28,
+    "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+  },
+  "tests": [
+    {
+      "name": "Verify /welcome.xhtml renders with title JSF 2.2 Compatibility Test and expected content",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/welcome.xhtml",
+      "source_file": "welcome.xhtml",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/welcome.xhtml"
+        },
+        {
+          "type": "assert_attached",
+          "locator": "input[name$='jakarta.faces.ViewState'], input[name$='javax.faces.ViewState']",
+          "reason": "Faces writes a ViewState field into every rendered form; its absence means the page was served without a servlet container"
+        },
+        {
+          "type": "assert_title",
+          "title": "JSF 2.2 Compatibility Test"
+        },
+        {
+          "type": "assert_visible",
+          "text": "JSF 2.2 Compatibility Test"
+        }
+      ]
+    },
+    {
+      "name": "Page /welcome.xhtml renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/welcome.xhtml",
+      "source_file": "welcome.xhtml",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/welcome.xhtml"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_title",
+          "title": "JSF 2.2 Compatibility Test"
+        },
+        {
+          "type": "assert_visible",
+          "text": "JSF 2.2 Compatibility Test"
+        }
+      ]
+    },
+    {
+      "name": "Verify /welcome.xhtml renders with title JSF 2.2 Compatibility Test and expected content",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/welcome.xhtml",
+      "source_file": "welcome.xhtml",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/welcome.xhtml"
+        },
+        {
+          "type": "assert_attached",
+          "locator": "input[name$='jakarta.faces.ViewState'], input[name$='javax.faces.ViewState']",
+          "reason": "Faces writes a ViewState field into every rendered form; its absence means the page was served without a servlet container"
+        },
+        {
+          "type": "assert_title",
+          "title": "JSF 2.2 Compatibility Test"
+        },
+        {
+          "type": "assert_visible",
+          "text": "JSF 2.2 Compatibility Test"
+        }
+      ]
+    },
+    {
+      "name": "Page /welcome.xhtml renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/welcome.xhtml",
+      "source_file": "welcome.xhtml",
+      "page_type": "html",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/welcome.xhtml"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        },
+        {
+          "type": "assert_title",
+          "title": "JSF 2.2 Compatibility Test"
+        },
+        {
+          "type": "assert_visible",
+          "text": "JSF 2.2 Compatibility Test"
+        }
+      ]
+    },
+    {
+      "name": "Verify FacesServlet at /*.xhtml responds with content",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "GET",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/*.xhtml"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "GET /*.xhtml \u2014 endpoint responds without server error",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "GET"
+    },
+    {
+      "name": "Verify servlet /*.xhtml (FacesServlet) business logic",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "GET",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/*.xhtml"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Verify FacesServlet at /*.xhtml handles POST submission",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/*.xhtml"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "GET /*.xhtml \u2014 endpoint responds without server error",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "GET"
+    },
+    {
+      "name": "POST /*.xhtml \u2014 handles empty body gracefully",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "POST"
+    },
+    {
+      "name": "POST /*.xhtml \u2014 edge case with invalid content type",
+      "tool": "PLAYWRIGHT",
+      "type": "api",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "POST_BAD_CONTENT_TYPE"
+    },
+    {
+      "name": "Verify servlet /*.xhtml (FacesServlet) business logic",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/*.xhtml",
+      "source_file": "web.xml",
+      "controller": "FacesServlet",
+      "route_type": "servlet",
+      "method": "POST",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/*.xhtml"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    }
+  ]
+}

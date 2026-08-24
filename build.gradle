@@ -1,0 +1,158 @@
+// jsf22-gradle-liberty
+// Minimal JSF 2.2 (javax.*) + CDI 1.2 + Java 8 WAR for Open Liberty compatibility testing.
+//
+// NOTE ON PLUGINS:
+//   There is no such thing as an official "JSF 2.2 Gradle plugin".
+//   JSF 2.2 is pulled in purely as a dependency (below) and provided at runtime by
+//   Open Liberty's `jsf-2.2` feature. The only plugins needed are Gradle's built-in
+//   `java` and `war` plugins.
+
+plugins {
+    
+    id 'jacoco'
+id 'java'
+    id 'war'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+// Java 8 ONLY. Do not raise this - the whole point of the project is javax.* / Java EE 7 era.
+//
+// Declared inside the `java { }` extension because Gradle 9 removed the old
+// project-level `sourceCompatibility = '21'` convention properties.
+// On Gradle 4.x-8.x the bare form below the block also works:
+//     sourceCompatibility = '21'
+//     targetCompatibility = '21'
+java {
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation "org.mockito:mockito-junit-jupiter:5.11.0"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    // ---------------------------------------------------------------------
+    // JSF 2.2 API - Mojarra 2.2.20 (the final 2.2.x release).
+    // - packages are javax.faces.*  (NOT jakarta.faces.*)
+    // - Java EE 7 generation, compiles and runs on Java 8
+    // - matches the Mojarra 2.2.x implementation shipped by Liberty's jsf-2.2 feature
+    //
+    // `providedCompile` = on the compile classpath, NOT packaged into the WAR.
+    // Liberty already provides the JSF implementation; bundling jsf-impl here would
+    // collide with it and break the app at startup.
+    // ---------------------------------------------------------------------
+    providedCompile 'org.glassfish:jakarta.faces:4.0.7'
+
+    // CDI 1.2 (Java EE 7) - matches Liberty's cdi-1.2 feature and beans.xml version="1.1"
+    providedCompile 'jakarta.enterprise:jakarta.enterprise.cdi-api:4.0.1'
+
+    // @Named
+    providedCompile 'jakarta.inject:jakarta.inject-api:2.0.1'
+
+    // Servlet 3.1 (Java EE 7)
+    providedCompile 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+}
+
+war {
+    // Must produce exactly: build/libs/jsf22-gradle-liberty.war
+    archiveBaseName = 'jsf22-gradle-liberty'
+    archiveVersion = ''
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+    useJUnitPlatform()
+}
+
+test {
+    jacoco {
+        destinationFile = file("${buildDir}/jacoco/test.exec")
+    }
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// ── Test dependencies added by jacoco-coverage-gen ──
+dependencies {
+    testImplementation "org.mockito:mockito-core:5.11.0"
+    testImplementation "org.junit.jupiter:junit-jupiter-api:5.11.4"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:5.11.4"
+}
+configurations.all {
+    exclude group: "org.mockito", module: "mockito-all"
+}
+
+// ── JaCoCo Root Report Task (added by jacoco-coverage-gen) ──
+task jacocoRootReport {
+    description = 'Prints total JaCoCo coverage percentage across all modules'
+    group = 'verification'
+    dependsOn subprojects.findAll {
+        it.name != 'MAPSEAR' && it.name != 'MAPSServer' && it.name != 'secAdminEAR'
+    }.collect { "${it.path}:jacocoTestReport" }
+    doLast {
+        def classMissed = 0; def classCovered = 0
+        def instrMissed = 0; def instrCovered = 0
+        def methodMissed = 0; def methodCovered = 0
+        subprojects.findAll {
+            it.name != 'MAPSEAR' && it.name != 'MAPSServer' && it.name != 'secAdminEAR'
+        }.each { sub ->
+            def xmlFile = file("${sub.buildDir}/reports/jacoco/test/jacocoTestReport.xml")
+            if (xmlFile.exists()) {
+                def parser = new XmlSlurper()
+                parser.setFeature("http://apache.org/xml/features/disallow-doctype-decl", false)
+                parser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
+                def xml = parser.parse(xmlFile)
+                xml.counter.each { ctr ->
+                    if (ctr.@type.toString() == 'CLASS') {
+                        classMissed += ctr.@missed.toInteger()
+                        classCovered += ctr.@covered.toInteger()
+                    }
+                    if (ctr.@type.toString() == 'INSTRUCTION') {
+                        instrMissed += ctr.@missed.toInteger()
+                        instrCovered += ctr.@covered.toInteger()
+                    }
+                    if (ctr.@type.toString() == 'METHOD') {
+                        methodMissed += ctr.@missed.toInteger()
+                        methodCovered += ctr.@covered.toInteger()
+                    }
+                }
+            }
+        }
+        def classTotal = classMissed + classCovered
+        def classPct = classTotal > 0 ? (classCovered * 100.0 / classTotal) : 0
+        def instrTotal = instrMissed + instrCovered
+        def instrPct = instrTotal > 0 ? (instrCovered * 100.0 / instrTotal) : 0
+        def methodTotal = methodMissed + methodCovered
+        def methodPct = methodTotal > 0 ? (methodCovered * 100.0 / methodTotal) : 0
+        println ''
+        println '============================================================'
+        printf  '  CLASS  COVERAGE = %.1f%% (%d/%d)%n', classPct, classCovered, classTotal
+        printf  '  METHOD COVERAGE = %.1f%% (%d/%d)%n', methodPct, methodCovered, methodTotal
+        printf  '  INSTR  COVERAGE = %.1f%% (%d/%d)%n', instrPct, instrCovered, instrTotal
+        println '============================================================'
+        println ''
+    }
+}
+
+// Gretty config (injected by JavaAPEX)
+apply plugin: "org.gretty"
+gretty {
+    httpPort = 54156
+    servletContainer = "jetty9.4"
+    contextPath = "/"
+}
